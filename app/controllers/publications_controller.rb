@@ -2,7 +2,7 @@ class PublicationsController < ApplicationController
   before_action :ensure_author_token, only: %i[new create]
 
   def index
-    @publications = Publication.active.search_by_query(params[:query]).order(created_at: :desc)
+    @publications = Publication.search_by_query(params[:query]).order(created_at: :desc)
 
     case params[:filter]
     when "found", "lost"

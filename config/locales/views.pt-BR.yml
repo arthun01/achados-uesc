@@ -8,6 +8,9 @@ pt-BR:
         found: "Achados"
         lost: "Perdidos"
         electronics: "Eletrônicos"
+        documents: "Documentos"
+        clothing: "Roupas e Acessórios"
+        others: "Outros"
       found_badge: "Achado"
       lost_badge: "Perdido"
       location_prefix: "Visto em:"
@@ -44,20 +47,18 @@ pt-BR:
       submit_button: "Publicar"
     show:
       title: "Detalhes do Item"
-      you_published_this: "Você publicou isso!"
-      keep_the_link: "Guarde o link abaixo caso limpe os cookies do navegador. Somente com ele você poderá apagar esta postagem depois."
+
       no_image: "(Sem Foto)"
       published_time_ago: "Publicado há %{time}"
       location: "Localização"
       description: "Descrição"
-      resolution_prompt: "A pessoa já buscou o item?"
-      resolve: "Marcar como Resolvido"
+      auto_delete_prompt: "Você pode excluir esta publicação manualmente. Ela será removida automaticamente em 7 dias."
+      confirm_delete: "Tem certeza que deseja excluir esta postagem?"
       delete: "Excluir"
     kinds:
       lost: "Perdido"
       found: "Achado"
     resolutions:
       restored: "Autoridade recuperada com sucesso!"
-      resolved: "Postagem marcada como resolvida."
       destroyed: "Postagem excluída."
       unauthorized: "Acesso negado. Você não tem permissão para alterar esta postagem."

@@ -55,6 +55,33 @@
           </div>
         </div>
       </label>
+      
+      <label class="cursor-pointer shrink-0">
+        <%= f.radio_button :filter, 'documents', checked: params[:filter] == 'documents', class: "peer hidden", data: { action: "change->form-submission#submit" } %>
+        <div class="inline-block rounded-full py-1.5 px-3 bg-gray-100 peer-checked:bg-blue-600 peer-checked:text-white text-gray-700 transition-colors">
+          <div class="inline-block w-max font-medium text-xs leading-4">
+            <%= t('publications.index.filters.documents') %>
+          </div>
+        </div>
+      </label>
+      
+      <label class="cursor-pointer shrink-0">
+        <%= f.radio_button :filter, 'clothing', checked: params[:filter] == 'clothing', class: "peer hidden", data: { action: "change->form-submission#submit" } %>
+        <div class="inline-block rounded-full py-1.5 px-3 bg-gray-100 peer-checked:bg-blue-600 peer-checked:text-white text-gray-700 transition-colors">
+          <div class="inline-block w-max font-medium text-xs leading-4">
+            <%= t('publications.index.filters.clothing') %>
+          </div>
+        </div>
+      </label>
+      
+      <label class="cursor-pointer shrink-0">
+        <%= f.radio_button :filter, 'others', checked: params[:filter] == 'others', class: "peer hidden", data: { action: "change->form-submission#submit" } %>
+        <div class="inline-block rounded-full py-1.5 px-3 bg-gray-100 peer-checked:bg-blue-600 peer-checked:text-white text-gray-700 transition-colors">
+          <div class="inline-block w-max font-medium text-xs leading-4">
+            <%= t('publications.index.filters.others') %>
+          </div>
+        </div>
+      </label>
     </div>
   <% end %>
 

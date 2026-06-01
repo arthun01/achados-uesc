@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_01_005738) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_01_014629) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,11 +49,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_01_005738) do
     t.text "description"
     t.integer "kind", default: 0, null: false
     t.string "location"
-    t.integer "status", default: 0, null: false
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.index ["author_token"], name: "index_publications_on_author_token"
-    t.index ["status", "created_at"], name: "index_publications_on_status_and_created_at"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"

@@ -33,14 +33,4 @@ class Publications::ResolutionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_url
     assert_equal I18n.t("publications.resolutions.destroyed"), flash[:notice]
   end
-
-  test "should mark as resolved with valid cookie" do
-    get manage_publication_url(token: @publication.author_token)
-
-    patch publication_resolution_url(@publication)
-
-    assert @publication.reload.resolved?
-    assert_redirected_to root_url
-    assert_equal I18n.t("publications.resolutions.resolved"), flash[:notice]
-  end
 end

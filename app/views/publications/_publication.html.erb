@@ -36,7 +36,7 @@
       <div class="inline-block text-gray-400 text-[11px] leading-3.5">
         <%= t('publications.index.time_ago', time: time_ago_in_words(publication.created_at)) %>
       </div>
-      <%= link_to publication_path(publication), class: "inline-block font-medium text-gray-500 text-[11px] leading-3.5 hover:text-gray-700" do %>
+      <%= link_to publication_path(publication), data: { turbo_frame: "_top" }, class: "inline-block font-medium text-gray-500 text-[11px] leading-3.5 hover:text-gray-700" do %>
         <%= t('publications.index.view_details') %> &rarr;
       <% end %>
     </div>

@@ -1,6 +1,5 @@
 class Publication < ApplicationRecord
   enum :kind, { lost: 0, found: 1 }
-  enum :status, { active: 0, resolved: 1 }
 
   has_one_attached :image
 
@@ -15,7 +14,6 @@ class Publication < ApplicationRecord
   }
 
   after_create_commit -> { broadcast_prepend_to "publications" }
-  after_update_commit -> { broadcast_remove_to "publications" if resolved? }
   after_destroy_commit -> { broadcast_remove_to "publications" }
 
   validates :title, :author_token, presence: true

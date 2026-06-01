@@ -11,7 +11,7 @@ Rails.application.routes.draw do
 
   resources :publications, only: %i[index new create show] do
     scope module: :publications do
-      resource :resolution, only: %i[update destroy]
+      resource :resolution, only: [ :destroy ]
     end
   end
 

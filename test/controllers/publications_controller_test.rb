@@ -45,7 +45,7 @@ class PublicationsControllerTest < ActionDispatch::IntegrationTest
     get publication_url(publication)
 
     assert_response :success
-    assert_select "div", text: /Você publicou isso!/, count: 0
+    assert_select "div", text: /Você pode excluir esta publicação/, count: 0
   end
 
   test "should get show as author with banner" do
@@ -62,7 +62,7 @@ class PublicationsControllerTest < ActionDispatch::IntegrationTest
     get publication_url(publication)
 
     assert_response :success
-    assert_select "div", text: /Você publicou isso!/
+    assert_select "div", text: /Você pode excluir esta publicação/
   end
 
   test "index with query param should render only matched publications" do

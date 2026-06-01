@@ -5,7 +5,6 @@ one:
   description: "Perdi um caderno na biblioteca"
   location: "Biblioteca"
   kind: "lost"
-  status: "active"
   category: "documents"
   author_token: "token1"
 
@@ -14,6 +13,5 @@ two:
   description: "Achei perto do pavilhão"
   location: "Pavilhão Adonias Filho"
   kind: "found"
-  status: "active"
   category: "electronics"
   author_token: "token2"
