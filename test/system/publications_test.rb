@@ -41,7 +41,7 @@ class PublicationsTest < ApplicationSystemTestCase
 
   test "real-time broadcast of new publications" do
     visit root_url
-    assert_text "Achaai-UESC"
+    assert_text "AchaaiUESC"
     assert_no_text "Item Mágico do Turbo"
 
     # Create a publication in the background
