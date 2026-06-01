@@ -1,0 +1,44 @@
+<div id="<%= dom_id(publication) %>" class="flex flex-col rounded-xl overflow-clip bg-white border border-gray-200 shadow-sm <%= publication.found? ? '' : 'p-3 gap-2' %>">
+  <% if publication.found? && publication.image.attached? %>
+    <div class="h-40 flex justify-center items-center shrink-0 bg-gray-200">
+      <%= image_tag publication.image, class: "w-full h-full object-cover" %>
+    </div>
+  <% end %>
+  
+  <div class="flex flex-col <%= publication.found? ? 'p-3 gap-2' : 'gap-2' %>">
+    <div class="flex justify-between items-start">
+      <div class="font-semibold text-gray-900 text-base leading-5">
+        <%= publication.title %>
+      </div>
+      <% if publication.found? %>
+        <div class="inline-block rounded-sm py-0.5 px-2 bg-green-100">
+          <div class="inline-block uppercase font-semibold text-green-800 text-[10px] leading-3">
+            <%= t('publications.index.found_badge') %>
+          </div>
+        </div>
+      <% else %>
+        <div class="inline-block rounded-sm py-0.5 px-2 bg-orange-100">
+          <div class="inline-block uppercase font-semibold text-orange-800 text-[10px] leading-3">
+            <%= t('publications.index.lost_badge') %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    
+    <div class="text-[13px] leading-[140%] text-gray-600">
+      <% if publication.description.present? %>
+        <%= publication.description %><br>
+      <% end %>
+      <span class="font-medium text-gray-700"><%= t('publications.index.location_prefix') %></span> <%= publication.location %>
+    </div>
+    
+    <div class="flex justify-between items-center mt-1">
+      <div class="inline-block text-gray-400 text-[11px] leading-3.5">
+        <%= t('publications.index.time_ago', time: time_ago_in_words(publication.created_at)) %>
+      </div>
+      <%= link_to publication_path(publication), class: "inline-block font-medium text-gray-500 text-[11px] leading-3.5 hover:text-gray-700" do %>
+        <%= t('publications.index.view_details') %> &rarr;
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -19,10 +19,10 @@ Ver `ai-sdd/prd-mvp-publico/design.md`. Telas desta task:
 
 ## Subtarefas
 
-- [ ] 2.1 Criar o `PublicationsController` com as actions `new` e `create`.
-- [ ] 2.2 Implementar método privado no controller para injetar `cookies.permanent.signed[:author_token]` = SecureRandom.uuid (caso já não exista no navegador atual).
-- [ ] 2.3 Criar as views de formulário correspondentes aos design boards criados (adaptando visual entre "Perdido" vs "Achado").
-- [ ] 2.4 Inserir checkbox mandatório do alerta de segurança na UI (RF-008).
+- [x] 2.1 Criar o `PublicationsController` com as actions `new` e `create`.
+- [x] 2.2 Implementar método privado no controller para injetar `cookies.permanent.signed[:author_token]` = SecureRandom.uuid (caso já não exista no navegador atual).
+- [x] 2.3 Criar as views de formulário correspondentes aos design boards criados (adaptando visual entre "Perdido" vs "Achado").
+- [x] 2.4 Inserir checkbox mandatório do alerta de segurança na UI (RF-008).
 
 ## Detalhes de Implementação
 
@@ -31,20 +31,20 @@ Ver `ai-sdd/prd-mvp-publico/design.md`. Telas desta task:
 
 ## Critérios de Sucesso
 
-- [ ] Ao enviar o formulário com dados corretos, um novo registro de `Publication` é salvo no banco com o token populado.
-- [ ] O `cookies.signed[:author_token]` é gravado corretamente no navegador caso o usuário não tenha um.
-- [ ] Formulário recusa envio no front (ou back) caso o aviso não seja checkado.
-- [ ] Todos os testes passando.
+- [x] Ao enviar o formulário com dados corretos, um novo registro de `Publication` é salvo no banco com o token populado.
+- [x] O `cookies.signed[:author_token]` é gravado corretamente no navegador caso o usuário não tenha um.
+- [x] Formulário recusa envio no front (ou back) caso o aviso não seja checkado.
+- [x] Todos os testes passando.
 
 ## Testes
 
 > **Obrigatório**: Crie e execute todos os testes antes de considerar a tarefa finalizada.
 
 ### Testes de Integração
-- [ ] `PublicationsControllerTest`: Testar action `create` confirmando persistência e confirmando injeção correta do cookie.
+- [x] `PublicationsControllerTest`: Testar action `create` confirmando persistência e confirmando injeção correta do cookie.
 
 ### Testes E2E
-- [ ] System test comprovando fluxo: Usuário abre formulário -> Clica ignorando aviso -> É barrado. Marca aviso -> Adiciona foto -> Publica.
+- [x] System test comprovando fluxo: Usuário abre formulário -> Clica ignorando aviso -> É barrado. Marca aviso -> Adiciona foto -> Publica.
 
 ## Arquivos Relevantes
 

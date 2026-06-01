@@ -1,0 +1,49 @@
+class PublicationsController < ApplicationController
+  before_action :ensure_author_token, only: %i[new create]
+
+  def index
+    @publications = Publication.active.search_by_query(params[:query]).order(created_at: :desc)
+
+    case params[:filter]
+    when "found", "lost"
+      @publications = @publications.filter_by_kind(params[:filter])
+    when "electronics", "documents", "clothing", "others"
+      @publications = @publications.filter_by_category(params[:filter])
+    end
+  end
+
+  def show
+    @publication = Publication.find(params[:id])
+  end
+
+  def new
+    @publication = Publication.new(kind: params[:kind] || "lost")
+  end
+
+  def create
+    @publication = Publication.new(publication_params)
+    @publication.author_token = cookies.signed[:author_token]
+
+    if params[:security_warning_accepted] != "1"
+      @publication.errors.add(:base, t(".accept_security_warning"))
+      render :new, status: :unprocessable_entity
+      return
+    end
+
+    if @publication.save
+      redirect_to publication_path(@publication), notice: t(".success")
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def publication_params
+    params.require(:publication).permit(:title, :description, :location, :category, :kind, :image)
+  end
+
+  def ensure_author_token
+    cookies.permanent.signed[:author_token] ||= SecureRandom.uuid
+  end
+end

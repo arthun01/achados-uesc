@@ -1,0 +1,8 @@
+pt-BR:
+  activerecord:
+    errors:
+      models:
+        publication:
+          attributes:
+            image:
+              too_large: "deve ter no máximo %{max_size}"

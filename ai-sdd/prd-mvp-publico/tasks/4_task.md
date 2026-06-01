@@ -16,10 +16,10 @@ Ver `ai-sdd/prd-mvp-publico/design.md`. Telas desta task:
 
 ## Subtarefas
 
-- [ ] 4.1 Criar a action `show` em `PublicationsController`.
-- [ ] 4.2 Desenvolver a view `show.html.erb` aplicando as traduções completas i18n dos status, kind e afins.
-- [ ] 4.3 Implementar bloco de lógica condicional (`if @publication.author_token == cookies.signed[:author_token]`) dentro da view para revelar o banner exclusivo do autor.
-- [ ] 4.4 Exibir a URL `/manage/:token` em destaque dentro do banner para facilitar cópia (mesmo que a rota `manage` ainda seja testada efetivamente na próxima task).
+- [x] 4.1 Criar a action `show` em `PublicationsController`.
+- [x] 4.2 Desenvolver a view `show.html.erb` aplicando as traduções completas i18n dos status, kind e afins.
+- [x] 4.3 Implementar bloco de lógica condicional (`if @publication.author_token == cookies.signed[:author_token]`) dentro da view para revelar o banner exclusivo do autor.
+- [x] 4.4 Exibir a URL `/manage/:token` em destaque dentro do banner para facilitar cópia (mesmo que a rota `manage` ainda seja testada efetivamente na próxima task).
 
 ## Detalhes de Implementação
 
@@ -28,13 +28,13 @@ Ver `ai-sdd/prd-mvp-publico/design.md`. Telas desta task:
 
 ## Critérios de Sucesso
 
-- [ ] Clicar no Feed leva o usuário para a view completa daquela Publicação.
-- [ ] O banner "Você publicou isso!" e o Link são estritamente ocultados de visitantes comuns, surgindo apenas no navegador de quem assinou o item com seu cookie original.
+- [x] Clicar no Feed leva o usuário para a view completa daquela Publicação.
+- [x] O banner "Você publicou isso!" e o Link são estritamente ocultados de visitantes comuns, surgindo apenas no navegador de quem assinou o item com seu cookie original.
 
 ## Testes
 
 ### Testes de Integração
-- [ ] `PublicationsControllerTest`: Testar GET na rota `#show` em duas frentes: como visitante comum (sem cookie de posse - confere ausência do link HTML) e como visitante "autor" (injetando cookie no teste - confere exibição do banner).
+- [x] `PublicationsControllerTest`: Testar GET na rota `#show` em duas frentes: como visitante comum (sem cookie de posse - confere ausência do link HTML) e como visitante "autor" (injetando cookie no teste - confere exibição do banner).
 
 ## Arquivos Relevantes
 

@@ -23,8 +23,13 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="bg-gray-100 antialiased flex justify-center">
+    <main class="w-full max-w-md bg-white min-h-screen shadow-xl relative flex flex-col">
+      <% flash.each do |type, message| %>
+        <div class="p-4 text-center text-sm font-medium <%= type == 'notice' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+          <%= message %>
+        </div>
+      <% end %>
       <%= yield %>
     </main>
   </body>

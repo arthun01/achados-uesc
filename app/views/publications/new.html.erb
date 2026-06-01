@@ -1,0 +1,79 @@
+<div class="flex flex-col w-full grow bg-gray-50">
+  <div class="flex items-center p-4 gap-4 bg-white border-b border-gray-200">
+    <%= link_to root_path, class: "inline-block text-gray-500 text-lg" do %>
+      &larr;
+    <% end %>
+    <h1 class="font-semibold text-gray-900 text-lg">
+      <%= @publication.found? ? t('.title_found') : t('.title_lost') %>
+    </h1>
+  </div>
+
+  <%= form_with model: @publication, class: "flex flex-col flex-1", multipart: true do |f| %>
+    <%= f.hidden_field :kind %>
+
+    <div class="flex flex-col p-4 gap-5 flex-1">
+      <% if @publication.errors.any? %>
+        <div class="p-3 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
+          <ul class="text-sm text-red-700 list-disc list-inside">
+            <% @publication.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <% if @publication.found? %>
+        <div class="flex flex-col gap-2">
+          <%= f.label :image, t('.photo_label'), class: "font-medium text-gray-700 text-sm" %>
+          <label class="flex flex-col items-center justify-center rounded-lg p-8 gap-2 bg-gray-50 border-2 border-dashed border-gray-300 cursor-pointer hover:bg-gray-100 transition-colors">
+            <span class="text-2xl">📷</span>
+            <span class="font-medium text-gray-600 text-sm"><%= t('.photo_hint') %></span>
+            <span class="font-medium text-red-500 text-xs">(<%= t('.photo_max_size') %>)</span>
+            <%= f.file_field :image, accept: "image/*", class: "hidden" %>
+          </label>
+        </div>
+      <% end %>
+
+      <div class="flex flex-col gap-1">
+        <%= f.label :title, t('.title_label'), class: "font-medium text-gray-700 text-sm" %>
+        <%= f.text_field :title, placeholder: t('.title_placeholder'), class: "rounded-lg p-3 bg-white border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" %>
+      </div>
+
+      <% if @publication.lost? %>
+        <div class="flex flex-col gap-1">
+          <%= f.label :description, t('.description_label'), class: "font-medium text-gray-700 text-sm" %>
+          <%= f.text_area :description, placeholder: t('.description_placeholder'), rows: 3, class: "rounded-lg p-3 bg-white border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" %>
+        </div>
+      <% end %>
+
+      <div class="flex flex-col gap-1">
+        <%= f.label :category, t('.category_label'), class: "font-medium text-gray-700 text-sm" %>
+        <%= f.select :category, [[t('.categories.electronics'), 'electronics'], [t('.categories.documents'), 'documents'], [t('.categories.clothing'), 'clothing'], [t('.categories.others'), 'others']], { prompt: t('.category_prompt') }, class: "rounded-lg p-3 bg-white border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" %>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <%= f.label :location, t('.location_label'), class: "font-medium text-gray-700 text-sm" %>
+        <%= f.text_field :location, placeholder: t('.location_placeholder'), class: "rounded-lg p-3 bg-white border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" %>
+      </div>
+
+      <div class="flex flex-col p-3 gap-2 bg-red-50 border-l-4 border-red-500 rounded-r-lg mt-2">
+        <div class="font-bold text-red-800 text-[13px]">
+          ⚠️ <%= t('.security_title') %>
+        </div>
+        <div class="text-[12px] leading-snug text-red-700">
+          <%= t('.security_text') %>
+        </div>
+        <label class="flex items-start mt-1 gap-2 cursor-pointer">
+          <%= check_box_tag :security_warning_accepted, "1", false, class: "mt-0.5 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" %>
+          <span class="font-medium text-red-800 text-xs leading-tight">
+            <%= t('.security_checkbox') %>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="p-4 bg-white border-t border-gray-200 mt-auto">
+      <%= f.submit t('.submit_button'), class: "w-full flex justify-center items-center rounded-lg p-3.5 #{ @publication.found? ? 'bg-green-600 hover:bg-green-700' : 'bg-orange-600 hover:bg-orange-700' } font-semibold text-white text-base cursor-pointer transition-colors" %>
+    </div>
+  <% end %>
+</div>

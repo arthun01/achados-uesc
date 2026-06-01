@@ -17,10 +17,10 @@ Ver `ai-sdd/prd-mvp-publico/design.md`. Telas desta task:
 
 ## Subtarefas
 
-- [ ] 3.1 Adicionar callback de turbo (`broadcasts_to ->(pub) { "publications" }, inserts_by: :prepend`) no model `Publication`.
-- [ ] 3.2 Implementar a action `index` listando as publicações ativas (`status: "active"`) ordenadas de forma decrescente (`order(created_at: :desc)`).
-- [ ] 3.3 Construir a view `index.html.erb` baseada no artboard e aplicar helper `<%= turbo_stream_from "publications" %>`.
-- [ ] 3.4 Extrair bloco de layout da postagem isolada num partial `_publication.html.erb` para servir de motor pro Turbo e pro loop inicial.
+- [x] 3.1 Adicionar callback de turbo (`broadcasts_to ->(pub) { "publications" }, inserts_by: :prepend`) no model `Publication`.
+- [x] 3.2 Implementar a action `index` listando as publicações ativas (`status: "active"`) ordenadas de forma decrescente (`order(created_at: :desc)`).
+- [x] 3.3 Construir a view `index.html.erb` baseada no artboard e aplicar helper `<%= turbo_stream_from "publications" %>`.
+- [x] 3.4 Extrair bloco de layout da postagem isolada num partial `_publication.html.erb` para servir de motor pro Turbo e pro loop inicial.
 
 ## Detalhes de Implementação
 
@@ -28,14 +28,14 @@ Ver `ai-sdd/prd-mvp-publico/design.md`. Telas desta task:
 
 ## Critérios de Sucesso
 
-- [ ] Página de índice carrega listando itens.
-- [ ] Um item criado no terminal (Rails Console) aparece imediatamente no topo da lista no navegador sem recarregar a página (via ActionCable/SolidCable).
-- [ ] Todos os testes passando.
+- [x] Página de índice carrega listando itens.
+- [x] Um item criado no terminal (Rails Console) aparece imediatamente no topo da lista no navegador sem recarregar a página (via ActionCable/SolidCable).
+- [x] Todos os testes passando.
 
 ## Testes
 
 ### Testes E2E (System)
-- [ ] System test `PublicationsFeed`: Acessa a index, usa uma factory/fixture pra gerar em background um item novo, e verifica se a DOM captou a atualização em tela instantaneamente usando assert_text esperado.
+- [x] System test `PublicationsFeed`: Acessa a index, usa uma factory/fixture pra gerar em background um item novo, e verifica se a DOM captou a atualização em tela instantaneamente usando assert_text esperado.
 
 ## Arquivos Relevantes
 

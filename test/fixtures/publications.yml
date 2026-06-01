@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: "Caderno do Goku"
+  description: "Perdi um caderno na biblioteca"
+  location: "Biblioteca"
+  kind: "lost"
+  status: "active"
+  category: "documents"
+  author_token: "token1"
+
+two:
+  title: "Fones Bluetooth"
+  description: "Achei perto do pavilhão"
+  location: "Pavilhão Adonias Filho"
+  kind: "found"
+  status: "active"
+  category: "electronics"
+  author_token: "token2"

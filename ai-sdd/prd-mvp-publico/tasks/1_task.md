@@ -17,10 +17,10 @@ Estabelecer a fundação do banco de dados criando o modelo principal `Publicati
 
 ## Subtarefas
 
-- [ ] 1.1 Gerar a migration e o model `Publication` com os campos `title`, `description`, `location`, enums `kind` e `status`, `category` e `author_token`.
-- [ ] 1.2 Configurar a associação `has_one_attached :image`.
-- [ ] 1.3 Implementar a validação customizada para rejeitar imagens que excedam 6MB.
-- [ ] 1.4 Implementar validações de presença para atributos básicos e exigir imagem se o `kind` for "found".
+- [x] 1.1 Gerar a migration e o model `Publication` com os campos `title`, `description`, `location`, enums `kind` e `status`, `category` e `author_token`.
+- [x] 1.2 Configurar a associação `has_one_attached :image`.
+- [x] 1.3 Implementar a validação customizada para rejeitar imagens que excedam 6MB.
+- [x] 1.4 Implementar validações de presença para atributos básicos e exigir imagem se o `kind` for "found".
 
 ## Detalhes de Implementação
 
@@ -28,16 +28,16 @@ Estabelecer a fundação do banco de dados criando o modelo principal `Publicati
 
 ## Critérios de Sucesso
 
-- [ ] Model `Publication` pode ser instanciado via console ou teste com anexo válido.
-- [ ] Anexos maiores que 6MB resultam em falha de validação (`errors[:image]`).
-- [ ] Todos os testes passando.
+- [x] Model `Publication` pode ser instanciado via console ou teste com anexo válido.
+- [x] Anexos maiores que 6MB resultam em falha de validação (`errors[:image]`).
+- [x] Todos os testes passando.
 
 ## Testes
 
 > **Obrigatório**: Crie e execute todos os testes antes de considerar a tarefa finalizada.
 
 ### Testes Unitários
-- [ ] `PublicationTest`: Testar validação de campos vazios, validação do enum, dependência condicional de imagem e estouro de limite de 6MB no anexo.
+- [x] `PublicationTest`: Testar validação de campos vazios, validação do enum, dependência condicional de imagem e estouro de limite de 6MB no anexo.
 
 ## Arquivos Relevantes
 

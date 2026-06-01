@@ -9,6 +9,13 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  resources :publications, only: %i[index new create show] do
+    scope module: :publications do
+      resource :resolution, only: %i[update destroy]
+    end
+  end
+
+  get "/manage/:token", to: "publications/resolutions#edit", as: :manage_publication
+
+  root "publications#index"
 end

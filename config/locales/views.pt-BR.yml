@@ -1,0 +1,63 @@
+pt-BR:
+  publications:
+    index:
+      title: "Achaai-UESC"
+      search_placeholder: "Buscar garrafa, chave..."
+      filters:
+        all: "Todos"
+        found: "Achados"
+        lost: "Perdidos"
+        electronics: "Eletrônicos"
+      found_badge: "Achado"
+      lost_badge: "Perdido"
+      location_prefix: "Visto em:"
+      time_ago: "Há %{time}"
+      view_details: "Ver detalhes"
+      actions:
+        found: "Achei"
+        lost: "Perdi"
+    create:
+      success: "Publicação criada com sucesso!"
+      accept_security_warning: "Você deve aceitar o aviso de segurança para continuar."
+    new:
+      title_found: "Reportar Achado"
+      title_lost: "Alerta de Perdido"
+      photo_label: "Foto do Item *"
+      photo_hint: "Toque para enviar"
+      photo_max_size: "Máximo 6MB permitidos"
+      title_label: "O que é? *"
+      title_placeholder: "Ex: Garrafa azul, Chave de carro..."
+      description_label: "Características do item"
+      description_placeholder: "Detalhes que ajudam a identificar (cor, marca, adesivos...)"
+      category_label: "Categoria"
+      category_prompt: "Selecione uma categoria"
+      categories:
+        electronics: "Eletrônicos"
+        documents: "Documentos"
+        clothing: "Roupas e Acessórios"
+        others: "Outros"
+      location_label: "Onde você deixou? *"
+      location_placeholder: "Ex: R.U. ou Biblioteca"
+      security_title: "Aviso de Segurança Obrigatório"
+      security_text: "Não marque encontros pessoais com desconhecidos. Prefira deixar o item em pontos oficiais (Guarita, Diretórios). O Achaai-UESC não se responsabiliza pelas devoluções."
+      security_checkbox: "Li e compreendo os riscos"
+      submit_button: "Publicar"
+    show:
+      title: "Detalhes do Item"
+      you_published_this: "Você publicou isso!"
+      keep_the_link: "Guarde o link abaixo caso limpe os cookies do navegador. Somente com ele você poderá apagar esta postagem depois."
+      no_image: "(Sem Foto)"
+      published_time_ago: "Publicado há %{time}"
+      location: "Localização"
+      description: "Descrição"
+      resolution_prompt: "A pessoa já buscou o item?"
+      resolve: "Marcar como Resolvido"
+      delete: "Excluir"
+    kinds:
+      lost: "Perdido"
+      found: "Achado"
+    resolutions:
+      restored: "Autoridade recuperada com sucesso!"
+      resolved: "Postagem marcada como resolvida."
+      destroyed: "Postagem excluída."
+      unauthorized: "Acesso negado. Você não tem permissão para alterar esta postagem."
