@@ -69,23 +69,23 @@ class PublicationsControllerTest < ActionDispatch::IntegrationTest
     get publications_url, params: { query: "Caderno" }
 
     assert_response :success
-    assert_select "div.font-semibold", text: publications(:one).title, count: 1
-    assert_select "div.font-semibold", text: publications(:two).title, count: 0
+    assert_select "h3.font-bold", text: publications(:one).title, count: 1
+    assert_select "h3.font-bold", text: publications(:two).title, count: 0
   end
 
   test "index with kind filter should render only matching kind" do
     get publications_url, params: { filter: "found" }
 
     assert_response :success
-    assert_select "div.font-semibold", text: publications(:two).title, count: 1
-    assert_select "div.font-semibold", text: publications(:one).title, count: 0
+    assert_select "h3.font-bold", text: publications(:two).title, count: 1
+    assert_select "h3.font-bold", text: publications(:one).title, count: 0
   end
 
   test "index with category filter should render only matching category" do
     get publications_url, params: { filter: "electronics" }
 
     assert_response :success
-    assert_select "div.font-semibold", text: publications(:two).title, count: 1
-    assert_select "div.font-semibold", text: publications(:one).title, count: 0
+    assert_select "h3.font-bold", text: publications(:two).title, count: 1
+    assert_select "h3.font-bold", text: publications(:one).title, count: 0
   end
 end
