@@ -1,4 +1,4 @@
-# Visão do Produto: Achaai-UESC
+# Visão do Produto: Achados UESC
 
 ## Problema
 Atualmente, as comunicações sobre objetos achados e perdidos na UESC ocorrem de forma pulverizada e caótica em dezenas de grupos isolados de WhatsApp. Esse cenário fragmentado cria uma ineficiência grave: a devolução de um item depende quase exclusivamente da sorte de quem perdeu estar exatamente no mesmo grupo de mensagens daquele que o encontrou.
@@ -13,7 +13,7 @@ A plataforma atende de forma ampla a toda a comunidade da UESC, o que abrange al
 Tornar-se o **"local definitivo"** para achados e perdidos na UESC. Em vez de depender do alcance orgânico e restrito de diversos pequenos grupos em aplicativos de mensagens, a comunidade contará com um mural unificado, público e de rápido acesso, elevando drasticamente as chances de itens serem devolvidos aos donos reais.
 
 ## Escopo Geral
-O Achaai-UESC é estruturado em torno da máxima facilidade de uso e fricção zero:
+O Achados UESC é estruturado em torno da máxima facilidade de uso e fricção zero:
 - **Fluxo Duplo Intuitivo**: Foco em dois caminhos diretos — registrar rapidamente um item "Achado" (com descrição, foto e indicação de contato/localização) e consultar ou emitir alertas de "Perdido".
 - **Experiência Mobile-First**: Interface desenhada primeiramente para smartphones, considerando a mobilidade das pessoas que perdem ou encontram coisas caminhando pelo campus.
 - **Acesso Descomplicado**: Eliminação de sistemas de conta, perfil ou senhas, permitindo postagens imediatas.

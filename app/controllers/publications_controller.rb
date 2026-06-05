@@ -1,6 +1,8 @@
 class PublicationsController < ApplicationController
   before_action :ensure_author_token, only: %i[new create]
 
+  rate_limit to: 5, within: 15.minutes, by: -> { cookies.signed[:author_token] || request.remote_ip }, only: :create, with: -> { render "errors/rate_limit", status: :too_many_requests, layout: "application" }
+
   def index
     @publications = Publication.search_by_query(params[:query]).order(created_at: :desc)
 

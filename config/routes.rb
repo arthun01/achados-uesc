@@ -18,5 +18,9 @@ Rails.application.routes.draw do
 
   get "/manage/:token", to: "publications/resolutions#edit", as: :manage_publication
 
+  namespace :admin do
+    resources :publications, only: %i[index destroy]
+  end
+
   root "publications#index"
 end

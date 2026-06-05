@@ -1,4 +1,4 @@
-# Roadmap de Implementação: Achaai-UESC
+# Roadmap de Implementação: Achados UESC
 
 ## Visão Geral
 Plano de desenvolvimento sequencial estruturado em 4 fases, priorizando o alcance de um MVP (Produto Mínimo Viável) 100% funcional e aprovado por testes locais na primeira semana de trabalho.

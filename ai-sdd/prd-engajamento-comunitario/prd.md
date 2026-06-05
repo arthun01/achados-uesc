@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-A funcionalidade de Engajamento Comunitário adiciona um chat público e dinâmico diretamente na página de visualização detalhada de cada publicação (achados ou perdidos). Ela resolve a lacuna de comunicação entre quem encontrou e quem perdeu um item, permitindo conversas públicas de forma rápida e sem atrito. Mantendo a essência do projeto Achaai-UESC, o sistema não exigirá a criação de contas, utilizando uma estratégia de nomes aleatórios divertidos e persistência por sessão para garantir uma experiência de uso imediata e anônima.
+A funcionalidade de Engajamento Comunitário adiciona um chat público e dinâmico diretamente na página de visualização detalhada de cada publicação (achados ou perdidos). Ela resolve a lacuna de comunicação entre quem encontrou e quem perdeu um item, permitindo conversas públicas de forma rápida e sem atrito. Mantendo a essência do projeto Achados UESC, o sistema não exigirá a criação de contas, utilizando uma estratégia de nomes aleatórios divertidos e persistência por sessão para garantir uma experiência de uso imediata e anônima.
 
 ## Objetivos
 

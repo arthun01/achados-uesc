@@ -2,7 +2,7 @@
 
 ## Resumo Executivo
 
-O MVP do Achaai-UESC foca na experiência essencial de publicar e visualizar itens achados e perdidos com "fricção zero" (sem criação de contas de usuário). Para isso, implementamos um sistema de autorização baseado em **Cookies Assinados** (tokens salvos localmente) e Links de Gerenciamento.
+O MVP do Achados UESC foca na experiência essencial de publicar e visualizar itens achados e perdidos com "fricção zero" (sem criação de contas de usuário). Para isso, implementamos um sistema de autorização baseado em **Cookies Assinados** (tokens salvos localmente) e Links de Gerenciamento.
 
 A arquitetura usa Hotwire (Turbo e Stimulus) sobre Rails 8.1 para prover atualizações de mural em tempo real sem complexidade de frontend SPA. O processamento de imagens (até 6MB) será via ActiveStorage, validado de forma estrita no backend e frontend.
 

@@ -1,6 +1,6 @@
 # Design Visual: MVP Público
 
-Este documento consolida os artboards criados para o MVP do Achaai-UESC. O design foi feito inteiramente de forma responsiva (mobile-first), utilizando o Paper Desktop.
+Este documento consolida os artboards criados para o MVP do Achados UESC. O design foi feito inteiramente de forma responsiva (mobile-first), utilizando o Paper Desktop.
 
 ## Telas
 

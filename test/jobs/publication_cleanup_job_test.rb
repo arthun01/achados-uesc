@@ -1,9 +1,9 @@
 require "test_helper"
 
 class PublicationCleanupJobTest < ActiveJob::TestCase
-  test "destroys publications older than 7 days" do
+  test "destroys publications older than 15 days" do
     old_publication = publications(:one)
-    old_publication.update_column(:created_at, 8.days.ago)
+    old_publication.update_column(:created_at, 16.days.ago)
 
     recent_publication = publications(:two)
 

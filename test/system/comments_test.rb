@@ -2,7 +2,7 @@ require "application_system_test_case"
 
 class CommentsTest < ApplicationSystemTestCase
   include ActiveJob::TestHelper
-  
+
   setup do
     @publication = publications(:one)
     @original_adapter = ActiveJob::Base.queue_adapter
@@ -27,13 +27,13 @@ class CommentsTest < ApplicationSystemTestCase
       visit publication_url(@publication)
       assert_selector "#comments"
       sleep 0.5 # Allow websocket to connect
-      
+
       fill_in "comment[content]", with: "Hello from Session B!"
       click_on "Enviar"
 
       # Session B should see the comment and the delete button
       assert_text "Hello from Session B!", wait: 5
-      
+
       # The delete button text is "Apagar"
       assert_selector "button", text: "Apagar", visible: true
     end
@@ -42,7 +42,7 @@ class CommentsTest < ApplicationSystemTestCase
     using_session("Session A") do
       # Message should appear without refresh
       assert_text "Hello from Session B!", wait: 5
-      
+
       # Session A should NOT see the delete button for Session B's comment
       assert_no_selector "button", text: "Apagar", visible: true
     end

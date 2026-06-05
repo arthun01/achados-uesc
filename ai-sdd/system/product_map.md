@@ -1,4 +1,4 @@
-# Mapa do Produto: Achaai-UESC
+# Mapa do Produto: Achados UESC
 
 ## Visão Geral
 Plataforma web sem necessidade de cadastro dedicada à conexão direta entre itens perdidos e achados dentro da Universidade Estadual de Santa Cruz (UESC), otimizada para dispositivos móveis.
@@ -65,3 +65,4 @@ Plataforma web sem necessidade de cadastro dedicada à conexão direta entre ite
 - **Sem Intermédio de Encontros Pessoais**: Por segurança, o sistema orientará ativamente o autor da postagem "Achado" a depositar o item em pontos conhecidos (colegiados, biblioteca, guarita), não possuindo sistema de mensagens diretas e privadas para evitar riscos.
 - **Fricção Zero e Autoridade Local**: Ao atrelar os poderes de exclusão da postagem ao cookie/cache do navegador ou ao link gerado no ato, o sistema resolve a necessidade de gestão de postagens (update/delete) sem exigir um banco de contas de usuários (fricção zero).
 - **Limpeza em Cascata**: O ato de encerrar a postagem deletar seus respectivos comentários é vital. Ele desincentiva o uso do espaço como rede social estagnada e foca o banco de dados e os recursos de processamento apenas no que está ativamente perdido ou aguardando recolhimento.
+- **Limpeza Automática (Ciclo de Vida)**: Para manter a relevância do mural e evitar acúmulo de dados desnecessários, publicações e todos os seus comentários associados são permanentemente excluídos de forma automática após 15 dias corridos da sua criação.

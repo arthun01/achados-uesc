@@ -1,6 +1,14 @@
 require "test_helper"
 
 class PublicationsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @original_cache_store = ActionController::Base.cache_store
+    ActionController::Base.cache_store = ActiveSupport::Cache::MemoryStore.new
+  end
+
+  teardown do
+    ActionController::Base.cache_store = @original_cache_store
+  end
   test "should get new" do
     get new_publication_url
     assert_response :success
@@ -87,5 +95,22 @@ class PublicationsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h3.font-bold", text: publications(:two).title, count: 1
     assert_select "h3.font-bold", text: publications(:one).title, count: 0
+  end
+
+  test "should enforce rate limit on create" do
+    5.times do
+      post publications_url, params: {
+        publication: { title: "Test", kind: "lost", location: "RU" },
+        security_warning_accepted: "1"
+      }
+      assert_response :redirect
+    end
+
+    post publications_url, params: {
+      publication: { title: "Test", kind: "lost", location: "RU" },
+      security_warning_accepted: "1"
+    }
+    assert_response :too_many_requests
+    assert_select "h1", text: "Muitas Requisições"
   end
 end

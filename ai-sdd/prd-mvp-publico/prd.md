@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-Este documento detalha o Produto Mínimo Viável (MVP) do sistema Achaai-UESC. A funcionalidade engloba o fluxo de visitantes (alunos, professores, servidores e externos) para publicar, consultar e gerenciar itens perdidos ou achados no campus da UESC. Essa entrega abrange todo o escopo primário do projeto (Fases 1 e 2 do Roadmap), operando com atrito zero (sem exigir criação de conta) com o propósito de substituir a ineficiência imposta pelos incontáveis e isolados grupos de WhatsApp.
+Este documento detalha o Produto Mínimo Viável (MVP) do sistema Achados UESC. A funcionalidade engloba o fluxo de visitantes (alunos, professores, servidores e externos) para publicar, consultar e gerenciar itens perdidos ou achados no campus da UESC. Essa entrega abrange todo o escopo primário do projeto (Fases 1 e 2 do Roadmap), operando com atrito zero (sem exigir criação de conta) com o propósito de substituir a ineficiência imposta pelos incontáveis e isolados grupos de WhatsApp.
 
 ## Objetivos
 
@@ -37,7 +37,7 @@ Este documento detalha o Produto Mínimo Viável (MVP) do sistema Achaai-UESC. A
 - **RF-009**: O sistema deve armazenar um token local de autoridade do criador no navegador web (Cache/LocalStorage/Cookies) de forma silente na aprovação da criação da postagem.
 - **RF-010**: O sistema deve gerar uma "Chave" ou "Link de Gerenciamento" explícito e exibi-lo ao fim do cadastro como rota alternativa de manutenção da publicação.
 - **RF-011**: O sistema deve liberar um botão de "Excluir / Caso Resolvido" nos detalhes da postagem, visível somente quando uma das autorizações acima (RF-009 ou acesso via RF-010) constar como válida, permitindo a finalização dos dados.
-
+- **RF-012**: O sistema deve possuir uma rotina automática em background (Cron Job) que expira e deleta em definitivo qualquer publicação com idade superior a 15 dias.
 ## Experiência do Usuário
 
 - **Fluxos Principais**: Acessar o site e se deparar de imediato com um quadro claro de dois botões de ação global ("Reportar Achado" e "Criar Alerta de Perdido"), sobre o mural listado.

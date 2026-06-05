@@ -1,7 +1,7 @@
 pt-BR:
   publications:
     index:
-      title: "Achaai-UESC"
+      title: "Achados UESC"
       search_placeholder: "Buscar garrafa, chave..."
       filters:
         all: "Todos"
@@ -42,7 +42,7 @@ pt-BR:
       location_label: "Onde você deixou? *"
       location_placeholder: "Ex: R.U. ou Biblioteca"
       security_title: "Aviso de Segurança Obrigatório"
-      security_text: "Não marque encontros pessoais com desconhecidos. Prefira deixar o item em pontos oficiais (Guarita, Diretórios). O Achaai-UESC não se responsabiliza pelas devoluções."
+      security_text: "Não marque encontros pessoais com desconhecidos. Prefira deixar o item em pontos oficiais (Guarita, Diretórios). O Achados UESC não se responsabiliza pelas devoluções."
       security_checkbox: "Li e compreendo os riscos"
       submit_button: "Publicar"
     show:
@@ -52,7 +52,7 @@ pt-BR:
       published_time_ago: "Publicado há %{time}"
       location: "Localização"
       description: "Descrição"
-      auto_delete_prompt: "Você pode excluir esta publicação manualmente. Ela será removida automaticamente em 7 dias."
+      auto_delete_prompt: "Você pode excluir esta publicação manualmente. Ela será removida automaticamente em 15 dias."
       confirm_delete: "Tem certeza que deseja excluir esta postagem?"
       delete: "Excluir"
     kinds:

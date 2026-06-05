@@ -1,4 +1,4 @@
-# Achaai-UESC
+# Achados UESC
 
 > Um web site responsivo que ajuda pessoas a encontrarem seus objetos perdidos na UESC e a divulgar achados
 > **Rails 8.1 · Ruby 4.0.2 · PostgreSQL · Tailwind CSS · Hotwire (Turbo + Stimulus)**

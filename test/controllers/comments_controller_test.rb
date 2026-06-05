@@ -49,7 +49,7 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
 
     # User 2 tries to delete
     reset!
-    
+
     assert_no_difference("Comment.count") do
       delete publication_comment_url(@publication, comment)
     end
