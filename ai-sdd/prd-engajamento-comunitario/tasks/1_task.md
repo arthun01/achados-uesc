@@ -17,10 +17,10 @@ Estabelecer a fundação de dados do sistema criando o modelo `Comment` para per
 
 ## Subtarefas
 
-- [ ] 1.1 Gerar a migração e o model `Comment`.
-- [ ] 1.2 Implementar a relação `belongs_to :publication` e dependência `dependent: :destroy` em `Publication`.
-- [ ] 1.3 Criar o arquivo `app/models/concerns/comment/nameable.rb` para gerenciar a lógica de atribuição determinística de nomes usando listas internas e `Zlib.crc32(session_hash + publication_id)`.
-- [ ] 1.4 Implementar validações no model (presença e tamanho máximo de 280 caracteres do `content`).
+- [x] 1.1 Gerar a migração e o model `Comment`.
+- [x] 1.2 Implementar a relação `belongs_to :publication` e dependência `dependent: :destroy` em `Publication`.
+- [x] 1.3 Criar o arquivo `app/models/concerns/comment/nameable.rb` para gerenciar a lógica de atribuição determinística de nomes usando listas internas e `Zlib.crc32(session_hash + publication_id)`.
+- [x] 1.4 Implementar validações no model (presença e tamanho máximo de 280 caracteres do `content`).
 
 ## Detalhes de Implementação
 
@@ -29,19 +29,19 @@ Estabelecer a fundação de dados do sistema criando o modelo `Comment` para per
 
 ## Critérios de Sucesso
 
-- [ ] Migração rodando com sucesso.
-- [ ] Model de Comentário associado adequadamente a Publicação.
-- [ ] Criação de um novo comentário preenche automaticamente o campo `author_name` caso o `session_hash` seja provido.
-- [ ] Todos os testes unitários passando.
+- [x] Migração rodando com sucesso.
+- [x] Model de Comentário associado adequadamente a Publicação.
+- [x] Criação de um novo comentário preenche automaticamente o campo `author_name` caso o `session_hash` seja provido.
+- [x] Todos os testes unitários passando.
 
 ## Testes
 
 > **Obrigatório**: Crie e execute todos os testes antes de considerar a tarefa finalizada.
 
 ### Testes Unitários
-- [ ] Validar que o comprimento de `content` excedendo 280 gera um erro.
-- [ ] Validar que passar o mesmo `session_hash` e mesmo `publication_id` em 2 comentários gera exatamente o mesmo nome.
-- [ ] Validar que alterar o `publication_id` gera um nome diferente para a mesma sessão.
+- [x] Validar que o comprimento de `content` excedendo 280 gera um erro.
+- [x] Validar que passar o mesmo `session_hash` e mesmo `publication_id` em 2 comentários gera exatamente o mesmo nome.
+- [x] Validar que alterar o `publication_id` gera um nome diferente para a mesma sessão.
 
 ## Arquivos Relevantes
 

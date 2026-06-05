@@ -22,11 +22,11 @@ Integração do frontend ao motor assíncrono ActionCable via Hotwire. Construç
 
 ## Subtarefas
 
-- [ ] 3.1 Adicionar `<%= turbo_stream_from @publication, :comments %>` no show de Publication e criar o contêiner vazio.
-- [ ] 3.2 Modificar o model `Comment` para emitir o broadcast automático via Turbo: `broadcasts_to :publication, inserts_by: :append`.
-- [ ] 3.3 Desenhar a parcial `_comment.html.erb` utilizando a base Tailwind do Paper, incorporando a tag de exclusão que deve vir nativamente com classe CSS de display hidden atrelada à sessão.
-- [ ] 3.4 Injetar uma tag `<meta name="current-session-hash">` global ou em um atributo de contêiner e adicionar CSS base para exibir o botão Apagar apenas quando a meta tag bater com o dono do post.
-- [ ] 3.5 Desenhar o form na base (`app/views/comments/_form.html.erb`) no estilo visual do design Paper.
+- [x] 3.1 Adicionar `<%= turbo_stream_from @publication, :comments %>` no show de Publication e criar o contêiner vazio.
+- [x] 3.2 Modificar o model `Comment` para emitir o broadcast automático via Turbo: `broadcasts_to :publication, inserts_by: :append`.
+- [x] 3.3 Desenhar a parcial `_comment.html.erb` utilizando a base Tailwind do Paper, incorporando a tag de exclusão que deve vir nativamente com classe CSS de display hidden atrelada à sessão.
+- [x] 3.4 Injetar uma tag `<meta name="current-session-hash">` global ou em um atributo de contêiner e adicionar CSS base para exibir o botão Apagar apenas quando a meta tag bater com o dono do post.
+- [x] 3.5 Desenhar o form na base (`app/views/comments/_form.html.erb`) no estilo visual do design Paper.
 
 ## Detalhes de Implementação
 
@@ -35,17 +35,17 @@ Integração do frontend ao motor assíncrono ActionCable via Hotwire. Construç
 
 ## Critérios de Sucesso
 
-- [ ] Parciais sendo listadas na abertura de uma publicação.
-- [ ] O envio do formulário anexa na tela a mensagem, mantendo foco sem piscar (zero refresh de página).
-- [ ] Botão de "Apagar" fica invisível em comentários que eu não criei.
-- [ ] Layout perfeitamente igual (mobile/desktop) em estrutura comparado ao Paper de referência.
+- [x] Parciais sendo listadas na abertura de uma publicação.
+- [x] O envio do formulário anexa na tela a mensagem, mantendo foco sem piscar (zero refresh de página).
+- [x] Botão de "Apagar" fica invisível em comentários que eu não criei.
+- [x] Layout perfeitamente igual (mobile/desktop) em estrutura comparado ao Paper de referência.
 
 ## Testes
 
 > **Obrigatório**: Crie e execute todos os testes antes de considerar a tarefa finalizada.
 
 ### Testes de Integração
-- [ ] `Comment.create` deve acionar a enfileiramento de ActiveJob para o Broadcast de atualização do Turbo Stream.
+- [x] `Comment.create` deve acionar a enfileiramento de ActiveJob para o Broadcast de atualização do Turbo Stream.
 
 ## Arquivos Relevantes
 

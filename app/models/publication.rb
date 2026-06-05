@@ -2,6 +2,7 @@ class Publication < ApplicationRecord
   enum :kind, { lost: 0, found: 1 }
 
   has_one_attached :image
+  has_many :comments, dependent: :destroy
 
   scope :search_by_query, ->(query) {
     where("title ILIKE :q OR description ILIKE :q", q: "%#{query}%") if query.present?

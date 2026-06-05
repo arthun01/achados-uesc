@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  publication: one
+  content: MyString
+  author_name: MyString
+  session_hash: MyString
+
+two:
+  publication: two
+  content: MyString
+  author_name: MyString
+  session_hash: MyString

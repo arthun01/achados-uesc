@@ -1,5 +1,12 @@
+<% content_for :head do %>
+  <style>
+    .comment-delete-btn[data-author-hash]:not([data-author-hash="<%= current_session_hash %>"]) {
+      display: none !important;
+    }
+  </style>
+<% end %>
+
 <div class="flex flex-col w-full grow bg-slate-50 md:bg-transparent">
-  
   <div class="flex flex-col w-full md:max-w-5xl md:mx-auto gap-6 md:gap-8 p-4 md:p-8 md:pt-10">
     
     <!-- Back Breadcrumb (Desktop) -->
@@ -141,6 +148,18 @@
         <% end %>
       </div>
     <% end %>
+
+    <!-- Chat Section -->
+    <div class="flex flex-col w-full md:bg-white md:p-8 md:rounded-3xl md:shadow-sm md:border md:border-slate-200 mt-6 mb-10">
+      <h2 class="text-xl font-bold text-slate-900 mb-6"><%= t('.comments', default: 'Comentários') %></h2>
+      
+      <%= turbo_stream_from @publication %>
+      <div id="comments" class="flex flex-col gap-4 mb-6">
+        <%= render @publication.comments.order(created_at: :asc) %>
+      </div>
+
+      <%= render "comments/form", publication: @publication %>
+    </div>
 
   </div>
 </div>

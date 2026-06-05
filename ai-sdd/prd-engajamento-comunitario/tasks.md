@@ -17,11 +17,11 @@ O desenvolvimento do sistema de Engajamento Comunitário será dividido em 5 ent
 
 | # | Tarefa | Arquivo | Deps | Status |
 |---|--------|---------|------|--------|
-| 1.0 | Modelagem de Dados e Identidade | [tasks/1_task.md](tasks/1_task.md) | — | ⬜ |
-| 2.0 | Backend: Controller e Rate Limiting | [tasks/2_task.md](tasks/2_task.md) | 1.0 | ⬜ |
-| 3.0 | UI e Tempo Real: Turbo Streams | [tasks/3_task.md](tasks/3_task.md) | 2.0 | ⬜ |
-| 4.0 | Interatividade: Controle de Caracteres | [tasks/4_task.md](tasks/4_task.md) | 3.0 | ⬜ |
-| 5.0 | Garantia de Qualidade: Testes de Sistema | [tasks/5_task.md](tasks/5_task.md) | 4.0 | ⬜ |
+| 1.0 | Modelagem de Dados e Identidade | [tasks/1_task.md](tasks/1_task.md) | — | ✅ |
+| 2.0 | Backend: Controller e Rate Limiting | [tasks/2_task.md](tasks/2_task.md) | 1.0 | ✅ |
+| 3.0 | UI e Tempo Real: Turbo Streams | [tasks/3_task.md](tasks/3_task.md) | 2.0 | ✅ |
+| 4.0 | Interatividade: Controle de Caracteres | [tasks/4_task.md](tasks/4_task.md) | 3.0 | ✅ |
+| 5.0 | Garantia de Qualidade: Testes de Sistema | [tasks/5_task.md](tasks/5_task.md) | 4.0 | ✅ |
 
 **Legenda**: ⬜ Pendente · 🔄 Em andamento · ✅ Concluída
 

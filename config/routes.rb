@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   resources :publications, only: %i[index new create show] do
+    resources :comments, only: %i[create destroy]
     scope module: :publications do
       resource :resolution, only: [ :destroy ]
     end

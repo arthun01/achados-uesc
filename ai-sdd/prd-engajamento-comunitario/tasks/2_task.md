@@ -17,11 +17,11 @@ Construção do controlador para gerenciar as rotas de criação e destruição 
 
 ## Subtarefas
 
-- [ ] 2.1 Modificar `ApplicationController` para instanciar/garantir o `session[:commenter_token] ||= SecureRandom.uuid`.
-- [ ] 2.2 Gerar rotas encadeadas (`nested routes`) para os comentários (`resources :comments, only: [:create, :destroy]`) dentro de `publications`.
-- [ ] 2.3 Implementar o `CommentsController#create` instanciando o modelo, passando o hash do `session[:commenter_token]` e respondendo via Turbo Stream (ainda sem UI complexa, focado na persistência).
-- [ ] 2.4 Aplicar o limitador de chamadas na ação de create: `rate_limit to: 5, within: 1.minute, by: -> { session[:commenter_token] }`.
-- [ ] 2.5 Implementar `CommentsController#destroy` com a validação rigorosa de `session_hash`.
+- [x] 2.1 Modificar `ApplicationController` para instanciar/garantir o `session[:commenter_token] ||= SecureRandom.uuid`.
+- [x] 2.2 Gerar rotas encadeadas (`nested routes`) para os comentários (`resources :comments, only: [:create, :destroy]`) dentro de `publications`.
+- [x] 2.3 Implementar o `CommentsController#create` instanciando o modelo, passando o hash do `session[:commenter_token]` e respondendo via Turbo Stream (ainda sem UI complexa, focado na persistência).
+- [x] 2.4 Aplicar o limitador de chamadas na ação de create: `rate_limit to: 5, within: 1.minute, by: -> { session[:commenter_token] }`.
+- [x] 2.5 Implementar `CommentsController#destroy` com a validação rigorosa de `session_hash`.
 
 ## Detalhes de Implementação
 
@@ -30,18 +30,18 @@ Construção do controlador para gerenciar as rotas de criação e destruição 
 
 ## Critérios de Sucesso
 
-- [ ] Chamadas POST que excedam 5 requisições por minuto recebem erro do Rate Limiter.
-- [ ] Requisições DELETE efetuadas com um navegador diferente (sem a sessão correspondente) sofrem bloqueio 403/404.
-- [ ] Todos os testes passando.
+- [x] Chamadas POST que excedam 5 requisições por minuto recebem erro do Rate Limiter.
+- [x] Requisições DELETE efetuadas com um navegador diferente (sem a sessão correspondente) sofrem bloqueio 403/404.
+- [x] Todos os testes passando.
 
 ## Testes
 
 > **Obrigatório**: Crie e execute todos os testes antes de considerar a tarefa finalizada.
 
 ### Testes de Integração
-- [ ] Criação bem-sucedida de um comentário salva a `session_hash` de acordo com a sessão.
-- [ ] Bater no endpoint de CREATE 6 vezes no mesmo teste deve render erro do Limitador (Too Many Requests).
-- [ ] Tentar chamar DELETE com uma `ActionDispatch::IntegrationTest` diferente não exclui o registro.
+- [x] Criação bem-sucedida de um comentário salva a `session_hash` de acordo com a sessão.
+- [x] Bater no endpoint de CREATE 6 vezes no mesmo teste deve render erro do Limitador (Too Many Requests).
+- [x] Tentar chamar DELETE com uma `ActionDispatch::IntegrationTest` diferente não exclui o registro.
 
 ## Arquivos Relevantes
 

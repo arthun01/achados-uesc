@@ -22,10 +22,10 @@ O bloqueio interativo em tempo real evita que os usuários tentem enviar dados a
 
 ## Subtarefas
 
-- [ ] 4.1 Gerar controller stimulus via terminal: `bin/rails generate stimulus character_counter`.
-- [ ] 4.2 Ligar controller (`data-controller="character-counter"`) ao formulário de `_form.html.erb`.
-- [ ] 4.3 Desenvolver em JavaScript o target que atualizará o texto "X/280".
-- [ ] 4.4 Garantir a mudança de cor do contador (via classes Tailwind) e disable do botão `Submit` se o limite exceder.
+- [x] 4.1 Gerar controller stimulus via terminal: `bin/rails generate stimulus character_counter`.
+- [x] 4.2 Ligar controller (`data-controller="character-counter"`) ao formulário de `_form.html.erb`.
+- [x] 4.3 Desenvolver em JavaScript o target que atualizará o texto "X/280".
+- [x] 4.4 Garantir a mudança de cor do contador (via classes Tailwind) e disable do botão `Submit` se o limite exceder.
 
 ## Detalhes de Implementação
 
@@ -33,16 +33,16 @@ O bloqueio interativo em tempo real evita que os usuários tentem enviar dados a
 
 ## Critérios de Sucesso
 
-- [ ] Usuário não consegue clicar no botão de "Enviar" com o limite de caracteres estourado.
-- [ ] Contador dinâmico atualiza instantaneamente para refletir o texto no HTML.
-- [ ] Formulário pós-submissão limpa o texto e volta para `0/280`.
+- [x] Usuário não consegue clicar no botão de "Enviar" com o limite de caracteres estourado.
+- [x] Contador dinâmico atualiza instantaneamente para refletir o texto no HTML.
+- [x] Formulário pós-submissão limpa o texto e volta para `0/280`.
 
 ## Testes
 
 > **Obrigatório**: Crie e execute todos os testes antes de considerar a tarefa finalizada.
 
 ### Testes E2E (Capybara)
-- [ ] Digitar um texto de 300 letras no campo `<textarea>` da interface e validar que o botão submeter ficará desabilitado (Capybara `expect(page).to have_button('...', disabled: true)`).
+- [x] Digitar um texto de 300 letras no campo `<textarea>` da interface e validar que o botão submeter ficará desabilitado (Capybara `expect(page).to have_button('...', disabled: true)`).
 
 ## Arquivos Relevantes
 
