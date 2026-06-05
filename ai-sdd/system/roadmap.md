@@ -59,9 +59,9 @@ A execução segue um caminho linear sem divisões de equipe (trabalho sequencia
 
 ## Estimativa de Esforço
 
-| Fase | Título | Complexidade | Estimativa Relativa |
-|---|---|---|---|
-| **Fase 1** | Fundação e Domínio Base | Baixa | ~ 1 a 2 dias |
-| **Fase 2** | MVP Público | Média | ~ 3 a 4 dias |
-| **Fase 3** | Engajamento Comunitário | Baixa | ~ 1 a 2 dias |
-| **Fase 4** | Administração e Defesa | Média | ~ 2 a 3 dias |
+| Fase | Título | Complexidade | Estimativa Relativa | Status |
+|---|---|---|---|---|
+| **Fase 1** | Fundação e Domínio Base | Baixa | ~ 1 a 2 dias | ✅ Concluída |
+| **Fase 2** | MVP Público | Média | ~ 3 a 4 dias | ✅ Concluída |
+| **Fase 3** | Engajamento Comunitário | Baixa | ~ 1 a 2 dias | ✅ Concluída |
+| **Fase 4** | Administração e Defesa | Média | ~ 2 a 3 dias | ⬜ Pendente |
