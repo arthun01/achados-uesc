@@ -1,40 +1,56 @@
-# PRD: Administração e Defesa
+# PRD - Fase 4: Administração e Defesa
 
-## 1. Contexto e Problema
-O mural público do Achados UESC opera sob uma filosofia de atrito zero (fricção zero) para usuários finais, dispensando a criação de contas para publicar. Essa facilidade arquitetônica abre margem para abusos, como envio massivo de spams e publicações com conteúdo impróprio. Até a Fase 3, embora os autores possam excluir suas próprias publicações e a segurança de "Rate Limit" tenha começado nos comentários, o sistema ainda carece de um mecanismo centralizado para moderação geral.
+## Visão Geral
 
-O problema central resolvido nesta fase é a governança: caso um visitante mal-intencionado use a plataforma indevidamente, deve existir uma camada invisível para o público onde um **Administrador** pode intervir e limpar o ecossistema, garantindo a integridade e confiança da aplicação.
+O mural público do Achados UESC opera sob uma filosofia de atrito zero para usuários finais, dispensando contas. Essa facilidade abre margem para abusos, como envio massivo de spams e publicações com conteúdo impróprio. 
 
-## 2. Visão Geral da Solução
-A "Fase 4: Administração e Defesa" implementa uma interface secreta e minimalista de moderação e alavanca defesas ativas de rede contra abusos.
-1. **Autenticação Oculta:** Sem botões de "Login" expostos na interface. Apenas rotas conhecidas (ex: `/admin/login` ou HTTP Basic Auth) permitem acesso usando `http_basic_authenticate_with` nativa do Rails.
-2. **Painel de Moderação:** Um dashboard simplificado que lista de forma cronológica (ou em tabela) todas as publicações ativas, com botões para forçar a exclusão imediata e limpar rastros (comentários via cascata).
-3. **Defesas Automatizadas (Rate Limiting):** Aplicar o recém-lançado `rate_limit` do Rails 8 nativamente na criação de Publicações (impedindo injeção massiva via bots/scripts).
+A Fase 4 resolve o problema de governança, implementando uma camada de administração onde moderadores autenticados podem intervir e limpar o ecossistema. Além disso, introduz defesas automatizadas (rate limiting) e rotinas de expiração de dados, garantindo a integridade e escalabilidade da aplicação.
 
-## 3. Histórias de Usuário
-- **Como** Administrador do sistema, **Eu quero** acessar uma rota oculta protegida por senha, **Para que** eu não precise expor o painel de moderação aos visitantes.
-- **Como** Administrador, **Eu quero** visualizar uma lista limpa com todas as postagens ativas e buscar itens, **Para que** eu possa avaliar o conteúdo do mural rapidamente.
-- **Como** Administrador, **Eu quero** forçar a exclusão de uma publicação imprópria, **Para que** o conteúdo seja removido e todos os comentários atrelados a ele sumam.
-- **Como** Mantenedor do sistema, **Eu quero** que visitantes regulares só consigam postar X publicações em um intervalo Y de tempo, **Para que** bots ou pessoas mal-intencionadas não soterrem o mural com spam.
+## Objetivos
 
-## 4. Requisitos Funcionais
-- **RF01 - Rota Oculta de Login:** Criar um endpoint base `/admin` protegido por Basic Auth (usuário e senha configurados por credenciais do Rails via `credentials.yml.enc` ou `.env`).
-- **RF02 - Painel Administrativo:** Exibir publicações de forma paginada e simplificada.
-- **RF03 - Exclusão Forçada:** Botão de ação (turbo/destroy) que remove a publicação do banco de dados ignorando os *checks* do autor local.
-- **RF04 - Rate Limit na Criação:** Limitar o controlador de `PublicationsController#create` para no máximo 3 ou 5 postagens a cada 15 minutos (por IP ou Token). Redirecionar com erro visual.
+- **Objetivo 1**: Garantir a moderação de conteúdo — Métrica: Administradores conseguem deletar publicações inadequadas via painel em menos de 3 cliques.
+- **Objetivo 2**: Prevenir injeção de spam — Métrica: Bloquear automaticamente usuários/IPs que tentarem publicar ou comentar mais de 5 vezes por hora.
+- **Objetivo 3**: Manter banco de dados otimizado e relevante — Métrica: Exclusão automática (e silenciosa) de publicações e seus comentários após 15 dias de criação.
+- **Objetivo 4**: Segurança do acesso administrativo — Métrica: Acesso ao painel restrito a administradores autenticados armazenados em banco de dados, criados unicamente através do painel.
 
-## 5. Requisitos Não Funcionais
-- **RNF01 - Sem Múltiplos Níveis de Permissão:** Evitar a criação de tabelas como `Role` ou `Permission`. Se autenticou no Basic Auth, tem poder supremo.
-- **RNF02 - Desempenho do Turbo:** A exclusão no painel do administrador também deve refletir instâncias abertas em visitantes caso a publicação seja a mesma que um visitante esteja visualizando (via Turbo Stream `remove`), ou simplesmente ser excluída passivamente e lançar um 404/redirecionamento quando um usuário visitar futuramente.
-- **RNF03 - Autonomia do Rails 8:** Utilizar os recursos built-in sem gems externas pesadas de painéis como ActiveAdmin (conforme diretrizes AGENTS.md).
+## Histórias de Usuário
 
-## 6. Escopo Fora do MVP (Anti-Objetivos)
-- Implementar Devise ou gestão robusta de múltiplos usuários com convite por e-mail para moderadores.
-- Recuperação de senha "Esqueci a Senha" (gerenciado via credenciais).
-- Painel analítico com gráficos ou auditoria complexa de "quem deletou o que".
-- Bloqueio persistente por IP via banco de dados (banning system).
+- Como Visitante, eu quero ser protegido contra injeção massiva de publicações para que o mural continue sendo uma fonte confiável de itens.
+- Como Administrador, eu quero fazer login com e-mail e senha para que meu acesso ao painel de moderação seja seguro e individual.
+- Como Administrador, eu quero visualizar todas as publicações ativas no mural em uma interface administrativa, para que eu possa identificar e remover conteúdos impróprios.
+- Como Administrador, eu quero cadastrar outros administradores a partir do meu painel, para que a moderação possa ser compartilhada com minha equipe sem mexer em código.
+- Como Sistema, eu quero apagar silenciosamente postagens antigas para que os dados do servidor sejam limpos periodicamente.
 
-## 7. Métricas de Sucesso
-- Tentativas massivas de disparo (`curl` em *loop*) contra a rota de Publicações receberão HTTP 429 "Too Many Requests".
-- Nenhuma URL de admin exposta publicamente.
-- Cobertura total por *System Tests* validando a falha de exclusão sem senha e o sucesso com senha.
+## Requisitos Funcionais
+
+### Moderação e Acesso
+- **RF-001**: O sistema deve possuir uma tabela de administradores no banco de dados (ex: `Admins` ou `Users`).
+- **RF-002**: O sistema deve prover uma interface de Login para administradores, usando a estrutura nativa de autenticação do Rails 8.
+- **RF-003**: Apenas um administrador autenticado pode acessar as rotas do painel administrativo.
+- **RF-004**: O painel administrativo deve listar as publicações ativas.
+- **RF-005**: O painel deve permitir que um administrador force a exclusão de uma publicação (acionando a exclusão em cascata dos anexos e comentários).
+- **RF-006**: O painel deve fornecer uma funcionalidade para criar novos administradores (somente acessível para administradores já logados). Apenas o primeiro administrador será criado via console/seed.
+
+### Defesas Automatizadas (Rate Limiting e Limpeza)
+- **RF-007**: O sistema deve impor um limite de taxa (*Rate Limit*) de no máximo 5 publicações e 5 comentários por IP a cada hora.
+- **RF-008**: O sistema deve exibir uma mensagem amigável quando o visitante atingir o *rate limit*.
+- **RF-009**: O sistema deve possuir uma rotina (*background job*) para deletar silenciosamente publicações com mais de 15 dias de existência.
+
+## Experiência do Usuário
+
+- **Fluxos principais**:
+  - **Login**: O administrador acessa a rota oculta (ex: `/admin/login`), insere credenciais e entra no painel.
+  - **Painel**: Interface minimalista com a listagem de publicações (botão de "Remover"). E uma aba/botão para "Gerenciar Administradores".
+- **Interações-chave**: Confirmação visual após excluir publicação ou criar administrador. Feedback para os usuários que baterem no rate limit sem assustá-los.
+- **Diretrizes de UI/UX**: Estilo minimalista. Limpo, porém legível, reaproveitando as cores e a tipografia principal, mas sem perder o ar de ferramenta de controle.
+
+## Restrições de Alto Nível
+
+- **Autenticação**: Deve ser construída com recursos built-in do Rails 8 (`has_secure_password`, gerador nativo de auth), sem depender de *gems* externas como Devise, conforme as regras (AGENTS.md).
+- **Performance**: A limpeza de dados deve ser delegada ao Solid Queue (agendamento) e não impactar a navegação dos visitantes.
+- **Dados**: A exclusão aos 15 dias será silenciosa. Nenhuma notificação será enviada aos usuários originais.
+
+## Fora de Escopo
+
+- **Funcionalidades excluídas**: Edição de postagens, sistema de banimento por IP persistente no banco de dados, fluxo de "Esqueci a Senha" via e-mail.
+- **Considerações futuras**: Auditoria detalhada (quem deletou o que) e níveis de acesso diferenciados (Super Admin vs. Moderador).
