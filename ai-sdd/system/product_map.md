@@ -22,7 +22,7 @@ Plataforma web sem necessidade de cadastro dedicada à conexão direta entre ite
 **1.2 Reportar Item Achado**
 1. O usuário clica no botão para registrar um novo item achado.
 2. O usuário lê as instruções de segurança do sistema, que o orientam a não marcar encontros e sim entregar o item em um local seguro e oficial da UESC (ex: guarita, colegiado).
-3. O usuário anexa uma foto do item, escreve uma breve descrição e informa em qual local o objeto foi deixado.
+3. O usuário anexa uma foto do item, escreve uma breve descrição e seleciona em uma lista predefinida (Mapeamento do Campus) o local onde o objeto foi achado/deixado.
 4. O usuário envia o formulário.
 5. O sistema publica o item no mural e fornece na tela de confirmação um "Link de Gerenciamento" exclusivo, avisando que ele pode usar esse link no futuro ou o próprio aparelho atual para apagar a postagem.
 
@@ -49,11 +49,15 @@ Plataforma web sem necessidade de cadastro dedicada à conexão direta entre ite
 ### 2. Administrador
 
 **2.1 Autenticar-se no Painel**
-1. O administrador acessa uma URL/rota oculta que não possui links no mural público.
-2. O administrador preenche suas credenciais.
-3. O sistema aprova as credenciais e redireciona o administrador para o painel interno.
+1. O administrador acessa a rota de login oculta.
+2. O administrador preenche suas credenciais seguras.
+3. O sistema aprova as credenciais, estabelece uma sessão segura (Autenticação Nativa Rails) e redireciona o administrador para o painel interno.
 
-**2.2 Moderar Publicações**
+**2.2 Acompanhar Métricas (Dashboard)**
+1. O administrador acessa a página principal do painel.
+2. O sistema exibe um dashboard com estatísticas e gráficos relevantes (itens resolvidos, locais com mais ocorrências, etc.).
+
+**2.3 Moderar Publicações**
 1. O administrador acessa a visualização gerencial que contém todas as postagens ativas no banco de dados.
 2. O administrador identifica publicações contendo spam, ofensas ou postagens esquecidas há muitos meses.
 3. O administrador deleta as postagens indesejadas.
@@ -62,6 +66,8 @@ Plataforma web sem necessidade de cadastro dedicada à conexão direta entre ite
 ---
 
 ## Observações e Premissas
+- **PWA (Progressive Web App)**: A plataforma poderá ser instalada diretamente no dispositivo móvel do usuário para acesso rápido.
+- **Identidade Visual**: A plataforma deve exibir um rodapé persistente com a assinatura "Desenvolvido por arthur" ligada ao portfólio (arthurrv.dev).
 - **Sem Intermédio de Encontros Pessoais**: Por segurança, o sistema orientará ativamente o autor da postagem "Achado" a depositar o item em pontos conhecidos (colegiados, biblioteca, guarita), não possuindo sistema de mensagens diretas e privadas para evitar riscos.
 - **Fricção Zero e Autoridade Local**: Ao atrelar os poderes de exclusão da postagem ao cookie/cache do navegador ou ao link gerado no ato, o sistema resolve a necessidade de gestão de postagens (update/delete) sem exigir um banco de contas de usuários (fricção zero).
 - **Limpeza em Cascata**: O ato de encerrar a postagem deletar seus respectivos comentários é vital. Ele desincentiva o uso do espaço como rede social estagnada e foca o banco de dados e os recursos de processamento apenas no que está ativamente perdido ou aguardando recolhimento.

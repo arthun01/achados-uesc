@@ -36,6 +36,15 @@ Plano de desenvolvimento sequencial estruturado em 4 fases, priorizando o alcanc
   - Painel de moderação com opção de forçar a exclusão de postagens abusivas.
   - Ativação de restrições automatizadas (*Rate Limiting*) para impedir postagens em massa pelo mesmo dispositivo.
 
+### Fase 5: Evolução e Experiência Avançada (Pós-MVP)
+- **Objetivo**: Refinar a interface, melhorar a experiência em dispositivos móveis e robustecer a segurança administrativa.
+- **Entregas**:
+  - Migração da autenticação Admin para sessões nativas (Rails 8 Authentication).
+  - Dashboard de Métricas Administrativas.
+  - Inserção de locais pré-definidos (Mapeamento do Campus) nos formulários.
+  - Transformação da plataforma em PWA (Progressive Web App).
+  - Atualização visual com rodapé de créditos do desenvolvedor ("Desenvolvido por arthur" com link para portfólio).
+
 ## Ordem de Dependências
 A execução segue um caminho linear sem divisões de equipe (trabalho sequencial).
 
@@ -50,6 +59,9 @@ A execução segue um caminho linear sem divisões de equipe (trabalho sequencia
                 │
                 ▼
  [Fase 4: Administração e Defesa]
+                │
+                ▼
+ [Fase 5: Evolução e Experiência]
 ```
 
 ## Critérios de Priorização
@@ -64,4 +76,5 @@ A execução segue um caminho linear sem divisões de equipe (trabalho sequencia
 | **Fase 1** | Fundação e Domínio Base | Baixa | ~ 1 a 2 dias | ✅ Concluída |
 | **Fase 2** | MVP Público | Média | ~ 3 a 4 dias | ✅ Concluída |
 | **Fase 3** | Engajamento Comunitário | Baixa | ~ 1 a 2 dias | ✅ Concluída |
-| **Fase 4** | Administração e Defesa | Média | ~ 2 a 3 dias | ⬜ Pendente |
+| **Fase 4** | Administração e Defesa | Média | ~ 2 a 3 dias | ✅ Concluída |
+| **Fase 5** | Evolução e Experiência | Média | ~ 3 a 5 dias | ⬜ Pendente |
