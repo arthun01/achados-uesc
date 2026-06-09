@@ -1,4 +1,5 @@
 class CommentsController < ApplicationController
+  allow_unauthenticated_access
   rate_limit to: 5, within: 1.minute, by: -> { session[:commenter_token] }, only: :create
 
   def create

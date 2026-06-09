@@ -1,0 +1,94 @@
+<% content_for :title, "Dashboard - Achados UESC" %>
+
+<main class="flex flex-col max-w-7xl w-full p-8 gap-6 mx-auto">
+  <div class="flex justify-between items-end">
+    <div class="flex flex-col gap-1">
+      <div class="font-bold text-gray-900 text-2xl">
+        Dashboard
+      </div>
+      <div class="text-gray-500 text-sm">
+        Métricas gerais da plataforma
+      </div>
+    </div>
+  </div>
+  <div class="flex w-full gap-6 flex-col md:flex-row">
+    <div class="grow basis-0 flex flex-col rounded-xl p-6 gap-2 shadow-sm bg-white border border-gray-200">
+      <div class="font-medium text-gray-500 text-sm">
+        Postagens Ativas
+      </div>
+      <div class="font-bold text-gray-900 text-4xl">
+        <%= @total_active %>
+      </div>
+      <div class="inline-block font-medium text-brand-600 text-xs">
+        <%= link_to "Ver todas", admin_publications_path, class: "hover:underline" %>
+      </div>
+    </div>
+    <div class="grow basis-0 flex flex-col rounded-xl p-6 gap-2 shadow-sm bg-white border border-gray-200">
+      <div class="font-medium text-gray-500 text-sm">
+        Postagens Arquivadas (1 ano)
+      </div>
+      <div class="font-bold text-gray-900 text-4xl">
+        <%= @total_archived %>
+      </div>
+      <div class="inline-block mt-1">
+        <%= link_to admin_dashboard_path(format: :csv), class: "inline-flex items-center gap-1.5 font-medium text-indigo-600 text-sm hover:underline" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Baixar Relatório (.csv)
+        <% end %>
+      </div>
+    </div>
+    <div class="grow basis-0 flex flex-col rounded-xl p-6 gap-2 shadow-sm bg-white border border-gray-200">
+      <div class="font-medium text-gray-500 text-sm">
+        Locais Registrados
+      </div>
+      <div class="font-bold text-gray-900 text-4xl">
+        <%= @top_locations.size %>
+      </div>
+      <div class="inline-block font-medium text-gray-500 text-xs">
+        No campus
+      </div>
+    </div>
+  </div>
+  <div class="flex w-full gap-6 flex-col md:flex-row">
+    <div class="grow basis-0 flex flex-col rounded-xl p-6 gap-4 shadow-sm bg-white border border-gray-200">
+      <div class="font-semibold text-gray-900 text-base">
+        Top Locais de Ocorrência
+      </div>
+      <div class="flex flex-col gap-3">
+        <% @top_locations.each do |location, count| %>
+          <div class="flex justify-between items-center pb-2 border-b border-gray-100 last:border-b-0">
+            <div class="inline-block text-gray-600 text-sm">
+              <%= location.presence || "Não informado" %>
+            </div>
+            <div class="inline-block font-semibold text-gray-900 text-sm">
+              <%= count %> itens
+            </div>
+          </div>
+        <% end %>
+        <% if @top_locations.empty? %>
+          <div class="text-gray-500 text-sm py-2">Nenhum dado disponível.</div>
+        <% end %>
+      </div>
+    </div>
+    <div class="grow basis-0 flex flex-col rounded-xl p-6 gap-4 shadow-sm bg-white border border-gray-200">
+      <div class="font-semibold text-gray-900 text-base">
+        Top Categorias Envolvidas
+      </div>
+      <div class="flex flex-col gap-3">
+        <% @top_categories.each do |category, count| %>
+          <div class="flex justify-between items-center pb-2 border-b border-gray-100 last:border-b-0">
+            <div class="inline-block text-gray-600 text-sm capitalize">
+              <%= category.to_s.presence || "Outros" %>
+            </div>
+            <div class="inline-block font-semibold text-gray-900 text-sm">
+              <%= count %> itens
+            </div>
+          </div>
+        <% end %>
+        <% if @top_categories.empty? %>
+          <div class="text-gray-500 text-sm py-2">Nenhum dado disponível.</div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,4 +1,5 @@
 class Publications::ResolutionsController < ApplicationController
+  allow_unauthenticated_access
   before_action :set_publication, only: %i[destroy]
   before_action :authorize_author!, only: %i[destroy]
 

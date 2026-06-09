@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <title><%= content_for(:title) || "Achaai UESC - Admin" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest, web push notifications, and custom icons %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50 text-gray-900 antialiased flex flex-col min-h-screen">
+    <div class="flex justify-between items-center py-4 px-8 bg-white border-b border-gray-200 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center justify-center rounded-lg shrink-0 bg-brand-600 size-9">
+          <span class="font-bold text-white text-lg">A</span>
+        </div>
+        <div class="font-semibold text-gray-900 text-xl">
+          <%= link_to "Achados UESC - Admin", admin_root_path %>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <%= link_to "Dashboard", admin_root_path, class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
+        <%= link_to "Moderação", admin_publications_path, class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
+        
+        <div class="text-gray-500 text-sm border-l pl-4 border-gray-300">
+          <%= Current.session&.user&.email_address %>
+        </div>
+        <%= button_to "Sair", session_path, method: :delete, class: "rounded-md py-2 px-4 bg-gray-100 border border-gray-300 font-medium text-gray-700 text-sm hover:bg-gray-200 transition-colors" %>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 w-full">
+      <% if notice %>
+        <div class="bg-green-50 text-green-800 p-4 rounded-md mb-4"><%= notice %></div>
+      <% end %>
+      <% if alert %>
+        <div class="bg-red-50 text-red-800 p-4 rounded-md mb-4"><%= alert %></div>
+      <% end %>
+    </div>
+
+    <%= yield %>
+  </body>
+</html>

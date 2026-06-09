@@ -6,17 +6,22 @@ class AdminTest < ApplicationSystemTestCase
   end
 
   test "visiting the admin index and deleting a publication" do
-    # Forçar URL com HTTP Basic Auth embutido
-    url = "http://admin:secret@#{Capybara.current_session.server.host}:#{Capybara.current_session.server.port}#{admin_publications_path}"
-    visit url
+    visit new_session_path
+    fill_in "email_address", with: "one@example.com"
+    fill_in "password", with: "password"
+    click_on "Sign in"
 
-    assert_selector "h1", text: "Painel de Moderação"
+    # Wait for login to complete and redirect to root (or wherever after_authentication_url goes)
+    assert_current_path root_path
+
+    visit admin_publications_path
+
+    assert_selector "h2", text: "Publicações Ativas"
     assert_text @publication.title
 
-    # Em navegadores Chromium, o basic auth via URL suprime dialogs JS como window.confirm
-    # Portanto, vamos interceptar a função confirm diretamente na página
-    page.execute_script("window.confirm = function() { return true; }")
-    click_on "Excluir", match: :first
+    accept_confirm do
+      click_on "Excluir", match: :first
+    end
 
     assert_text "Publicação excluída com sucesso."
   end

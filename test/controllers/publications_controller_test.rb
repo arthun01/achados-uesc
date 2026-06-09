@@ -21,7 +21,8 @@ class PublicationsControllerTest < ActionDispatch::IntegrationTest
         publication: {
           title: "Test",
           kind: "lost",
-          location: "RU"
+          location: "Outros",
+          category: "Outros"
         },
         security_warning_accepted: "0"
       }
@@ -37,8 +38,8 @@ class PublicationsControllerTest < ActionDispatch::IntegrationTest
         publication: {
           title: "Test Found",
           kind: "lost",
-          location: "RU",
-          category: "electronics"
+          location: "Outros",
+          category: "Eletrônicos"
         },
         security_warning_accepted: "1"
       }
@@ -61,7 +62,8 @@ class PublicationsControllerTest < ActionDispatch::IntegrationTest
       publication: {
         title: "Test",
         kind: "lost",
-        location: "RU"
+        location: "Outros",
+        category: "Outros"
       },
       security_warning_accepted: "1"
     }
@@ -90,7 +92,7 @@ class PublicationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "index with category filter should render only matching category" do
-    get publications_url, params: { filter: "electronics" }
+    get publications_url, params: { filter: "Eletrônicos" }
 
     assert_response :success
     assert_select "h3.font-bold", text: publications(:two).title, count: 1
@@ -100,14 +102,14 @@ class PublicationsControllerTest < ActionDispatch::IntegrationTest
   test "should enforce rate limit on create" do
     5.times do
       post publications_url, params: {
-        publication: { title: "Test", kind: "lost", location: "RU" },
+        publication: { title: "Test", kind: "lost", location: "Outros", category: "Outros" },
         security_warning_accepted: "1"
       }
       assert_response :redirect
     end
 
     post publications_url, params: {
-      publication: { title: "Test", kind: "lost", location: "RU" },
+      publication: { title: "Test", kind: "lost", location: "Outros", category: "Outros" },
       security_warning_accepted: "1"
     }
     assert_response :too_many_requests

@@ -10,7 +10,8 @@ class PublicationsTest < ApplicationSystemTestCase
 
     fill_in "publication_title", with: "Garrafa azul"
     fill_in "publication_description", with: "Garrafa com adesivo do Batman"
-    fill_in "publication_location", with: "R.U."
+    fill_in "publication_location", with: "Centro de Vivência"
+    select "Outros", from: "publication_category"
 
     # Try to submit without checking security warning
     click_on "Publicar"
@@ -32,6 +33,7 @@ class PublicationsTest < ApplicationSystemTestCase
     attach_file "publication_image", Rails.root.join("test/fixtures/files/valid_image.jpg"), make_visible: true
     fill_in "publication_title", with: "Chaveiro"
     fill_in "publication_location", with: "Biblioteca"
+    select "Acessórios", from: "publication_category"
 
     check "security_warning_accepted"
     click_on "Publicar"
@@ -49,7 +51,8 @@ class PublicationsTest < ApplicationSystemTestCase
       Publication.create!(
         title: "Item Mágico do Turbo",
         kind: "lost",
-        location: "Cantina",
+        location: "Outros",
+        category: "Outros",
         author_token: SecureRandom.uuid
       )
     end

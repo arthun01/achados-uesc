@@ -48,12 +48,25 @@
 
       <div class="flex flex-col gap-1">
         <%= f.label :category, t('.category_label'), class: "font-medium text-gray-700 text-sm" %>
-        <%= f.select :category, [[t('.categories.electronics'), 'electronics'], [t('.categories.documents'), 'documents'], [t('.categories.clothing'), 'clothing'], [t('.categories.others'), 'others']], { prompt: t('.category_prompt') }, class: "rounded-lg p-3 bg-white border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" %>
+        <%= f.select :category, Publication::CATEGORIES, { prompt: t('.category_prompt') }, class: "rounded-lg p-3 bg-white border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" %>
       </div>
 
       <div class="flex flex-col gap-1">
-        <%= f.label :location, t('.location_label'), class: "font-medium text-gray-700 text-sm" %>
-        <%= f.text_field :location, placeholder: t('.location_placeholder'), class: "rounded-lg p-3 bg-white border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" %>
+        <%= f.label :location, @publication.found? ? t('.location_found_label') : t('.location_lost_label'), class: "font-medium text-gray-700 text-sm" %>
+        <%= f.text_field :location, placeholder: @publication.found? ? t('.location_found_placeholder') : t('.location_lost_placeholder'), class: "rounded-lg p-3 bg-white border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" %>
+      </div>
+
+      <div class="flex flex-col gap-2 mt-2">
+        <div class="flex flex-col gap-1">
+          <%= f.label :contact_info, t('.contact_info_label', default: 'Contato do WhatsApp (Opcional)'), class: "font-medium text-gray-700 text-sm" %>
+          <%= f.text_field :contact_info, placeholder: "(73) 99999-9999", class: "rounded-lg p-3 bg-white border border-gray-300 w-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" %>
+        </div>
+        <label class="flex items-start gap-2 cursor-pointer ml-1">
+          <%= f.check_box :contact_consent, class: "mt-0.5 rounded text-blue-600 focus:ring-blue-500 cursor-pointer" %>
+          <span class="font-medium text-gray-600 text-[13px] leading-tight">
+            <%= t('.contact_consent_label', default: 'Estou ciente e autorizo que meu número ficará público para contato.') %>
+          </span>
+        </label>
       </div>
 
       <div class="flex flex-col p-3 gap-2 bg-red-50 border-l-4 border-red-500 rounded-r-lg mt-2">

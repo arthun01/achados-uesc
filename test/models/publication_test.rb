@@ -48,7 +48,30 @@ class PublicationTest < ActiveSupport::TestCase
   end
 
   test "filter_by_category filters correctly" do
-    assert_includes Publication.filter_by_category("electronics"), publications(:two)
-    assert_not_includes Publication.filter_by_category("electronics"), publications(:one)
+    assert_includes Publication.filter_by_category("Eletrônicos"), publications(:two)
+    assert_not_includes Publication.filter_by_category("Eletrônicos"), publications(:one)
+  end
+
+  test "invalidates if category is not in the list" do
+    publication = Publication.new(title: "Lost Item", author_token: "token", kind: :lost, category: "Fantasma")
+    assert_not publication.valid?
+    assert_includes publication.errors[:category], "não está incluído na lista"
+  end
+
+  test "accepts valid contact_info with consent" do
+    publication = Publication.new(title: "Lost Item", author_token: "token", kind: :lost, contact_info: "73999999999", contact_consent: "1")
+    assert publication.valid?
+  end
+
+  test "invalidates contact_info without consent" do
+    publication = Publication.new(title: "Lost Item", author_token: "token", kind: :lost, contact_info: "73999999999")
+    assert_not publication.valid?
+    assert_includes publication.errors[:contact_consent], "deve ser aceito para disponibilizar o contato"
+  end
+
+  test "invalidates badly formatted contact_info" do
+    publication = Publication.new(title: "Lost Item", author_token: "token", kind: :lost, contact_info: "123", contact_consent: "1")
+    assert_not publication.valid?
+    assert_includes publication.errors[:contact_info], "deve conter 10 ou 11 dígitos numéricos (DDD + número)"
   end
 end

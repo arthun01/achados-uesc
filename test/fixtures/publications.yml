@@ -5,13 +5,13 @@ one:
   description: "Perdi um caderno na biblioteca"
   location: "Biblioteca"
   kind: "lost"
-  category: "documents"
+  category: "Documentos"
   author_token: "token1"
 
 two:
   title: "Fones Bluetooth"
   description: "Achei perto do pavilhão"
-  location: "Pavilhão Adonias Filho"
+  location: "Pavilhão Jorge Amado"
   kind: "found"
-  category: "electronics"
+  category: "Eletrônicos"
   author_token: "token2"

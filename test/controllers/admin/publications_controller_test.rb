@@ -3,23 +3,24 @@ require "test_helper"
 module Admin
   class PublicationsControllerTest < ActionDispatch::IntegrationTest
     setup do
-      @auth = ActionController::HttpAuthentication::Basic.encode_credentials("admin", "secret")
       @publication = publications(:one)
     end
 
     test "should get index with auth" do
-      get admin_publications_url, headers: { "Authorization" => @auth }
+      post session_path, params: { email_address: users(:one).email_address, password: "password" }
+      get admin_publications_url
       assert_response :success
     end
 
     test "should not get index without auth" do
       get admin_publications_url
-      assert_response :unauthorized
+      assert_redirected_to new_session_path
     end
 
     test "should destroy publication with auth" do
+      post session_path, params: { email_address: users(:one).email_address, password: "password" }
       assert_difference("Publication.count", -1) do
-        delete admin_publication_url(@publication), headers: { "Authorization" => @auth }
+        delete admin_publication_url(@publication)
       end
       assert_redirected_to admin_publications_path
       assert_equal "Publicação excluída com sucesso.", flash[:notice]
@@ -29,7 +30,7 @@ module Admin
       assert_no_difference("Publication.count") do
         delete admin_publication_url(@publication)
       end
-      assert_response :unauthorized
+      assert_redirected_to new_session_path
     end
   end
 end

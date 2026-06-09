@@ -1,15 +1,15 @@
 class PublicationsController < ApplicationController
+  allow_unauthenticated_access
   before_action :ensure_author_token, only: %i[new create]
 
   rate_limit to: 5, within: 15.minutes, by: -> { cookies.signed[:author_token] || request.remote_ip }, only: :create, with: -> { render "errors/rate_limit", status: :too_many_requests, layout: "application" }
 
   def index
-    @publications = Publication.search_by_query(params[:query]).order(created_at: :desc)
+    @publications = Publication.active.search_by_query(params[:query]).order(created_at: :desc)
 
-    case params[:filter]
-    when "found", "lost"
+    if Publication.kinds.key?(params[:filter])
       @publications = @publications.filter_by_kind(params[:filter])
-    when "electronics", "documents", "clothing", "others"
+    elsif Publication::CATEGORIES.include?(params[:filter])
       @publications = @publications.filter_by_category(params[:filter])
     end
   end
@@ -42,7 +42,7 @@ class PublicationsController < ApplicationController
   private
 
   def publication_params
-    params.require(:publication).permit(:title, :description, :location, :category, :kind, :image)
+    params.require(:publication).permit(:title, :description, :location, :category, :kind, :image, :contact_info, :contact_consent)
   end
 
   def ensure_author_token

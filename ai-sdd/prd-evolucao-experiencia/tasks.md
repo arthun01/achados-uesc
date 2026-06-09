@@ -17,10 +17,10 @@ Decomposição da Fase 5: Implementação de Autenticação Rails, Dashboard Ana
 
 | # | Tarefa | Arquivo | Deps | Status |
 |---|--------|---------|------|--------|
-| 1.0 | Setup de Autenticação e Rotas | [tasks/1_task.md](tasks/1_task.md) | — | ⬜ |
-| 2.0 | Dashboard Administrativo e Métricas | [tasks/2_task.md](tasks/2_task.md) | 1.0 | ⬜ |
-| 3.0 | Refatoração de Formulário e Selects | [tasks/3_task.md](tasks/3_task.md) | 2.0 | ⬜ |
-| 4.0 | Configurações PWA e Rodapé Global | [tasks/4_task.md](tasks/4_task.md) | 3.0 | ⬜ |
+| 1.0 | Setup de Autenticação e Rotas | [tasks/1_task.md](tasks/1_task.md) | — | ✅ |
+| 2.0 | Dashboard Administrativo e Métricas | [tasks/2_task.md](tasks/2_task.md) | 1.0 | ✅ |
+| 3.0 | Refatoração de Formulário e Selects | [tasks/3_task.md](tasks/3_task.md) | 2.0 | ✅ |
+| 4.0 | Configurações PWA e Rodapé Global | [tasks/4_task.md](tasks/4_task.md) | 3.0 | ✅ |
 
 **Legenda**: ⬜ Pendente · 🔄 Em andamento · ✅ Concluída
 

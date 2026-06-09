@@ -10,7 +10,10 @@ module Admin
 
     setup do
       Rails.application.routes.draw do
+        root "admin/application_controller_test/dummy#index"
         get "dummy_admin", to: "admin/application_controller_test/dummy#index"
+        get "session/new", to: "sessions#new", as: :new_session
+        post "session", to: "sessions#create", as: :session
       end
     end
 
@@ -18,21 +21,14 @@ module Admin
       Rails.application.reload_routes!
     end
 
-    test "rejeita acesso sem autenticação" do
+    test "rejeita acesso sem autenticacao" do
       get "/dummy_admin"
-      assert_response :unauthorized
+      assert_redirected_to new_session_path
     end
 
-    test "rejeita acesso com credenciais incorretas" do
-      auth = ActionController::HttpAuthentication::Basic.encode_credentials("admin", "senha_errada")
-      get "/dummy_admin", headers: { "Authorization" => auth }
-      assert_response :unauthorized
-    end
-
-    test "permite acesso com credenciais corretas" do
-      # Em teste, o ENV ou credentials falhará para admin/secret por fallback no controller
-      auth = ActionController::HttpAuthentication::Basic.encode_credentials("admin", "secret")
-      get "/dummy_admin", headers: { "Authorization" => auth }
+    test "permite acesso com autenticacao" do
+      post session_path, params: { email_address: users(:one).email_address, password: "password" }
+      get "/dummy_admin"
       assert_response :success
       assert_equal "ok", response.body
     end

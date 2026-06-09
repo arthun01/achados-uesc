@@ -12,12 +12,10 @@
         <% filters = {
           '' => t('publications.index.filters.all'),
           'found' => t('publications.index.filters.found'),
-          'lost' => t('publications.index.filters.lost'),
-          'electronics' => t('publications.index.filters.electronics'),
-          'documents' => t('publications.index.filters.documents'),
-          'clothing' => t('publications.index.filters.clothing'),
-          'others' => t('publications.index.filters.others')
-        } %>
+          'lost' => t('publications.index.filters.lost')
+        } 
+        Publication::CATEGORIES.each { |c| filters[c] = c }
+        %>
         
         <% filters.each do |val, label| %>
           <label class="cursor-pointer shrink-0">
