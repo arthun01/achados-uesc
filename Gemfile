@@ -69,4 +69,4 @@ end
 
 gem "csv", "~> 3.3"
 
-gem "aws-sdk-s3", "~> 1.225"
+gem "aws-sdk-s3", "~> 1.227"
